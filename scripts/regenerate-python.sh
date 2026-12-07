@@ -72,11 +72,11 @@ done < "$scratch/layout"
 (("${#selected_outputs[@]}" > 0))
 "$cli" translate-batch \
     --package-prefix io.github.kotlinmania.httpx2 \
-    --source-root "$source_root"
-    --external-root "anyio:io.github.kotlinmania.anyio=$root/../kmpy-anyio/tmp/anyio-4.16.0/src/anyio"
-    --external-root "httpcore2:io.github.kotlinmania.httpcore2=$root/../kmpy-httpcore2/tmp/httpcore2-2.18.0/httpcore2"
-    --external-root "idna:io.github.kotlinmania.idna=$root/../kmpy-idna/tmp/idna-3.21/idna"
-    --external-root "truststore:io.github.kotlinmania.truststore=$root/../kmpy-truststore/tmp/truststore-0.10.5/src/truststore"
+    --source-root "$source_root" \
+    --external-root "anyio:io.github.kotlinmania.anyio=$root/../kmpy-anyio/tmp/anyio-4.16.0/src/anyio" \
+    --external-root "httpcore2:io.github.kotlinmania.httpcore2=$root/../kmpy-httpcore2/tmp/httpcore2-2.18.0/httpcore2" \
+    --external-root "idna:io.github.kotlinmania.idna=$root/../kmpy-idna/tmp/idna-3.21/idna" \
+    --external-root "truststore:io.github.kotlinmania.truststore=$root/../kmpy-truststore/tmp/truststore-0.10.5/src/truststore" \
     --external-root "typing_extensions:io.github.kotlinmania.typingextensions=$root/../kmpy-typing-extensions/tmp/typing_extensions-4.16.0/src" \
     --output-root "$scratch" \
     --provenance-prefix "$provenance_prefix" \
