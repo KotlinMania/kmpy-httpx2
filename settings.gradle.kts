@@ -122,11 +122,11 @@ if (localPythonBridge.resolve("settings.gradle.kts").isFile) {
     }
 }
 
-val localAnyio = settingsDir.resolve("../kmpy-anyio")
-if (localAnyio.resolve("settings.gradle.kts").isFile) {
-    includeBuild(localAnyio) {
+val localCertifi = settingsDir.resolve("../kmpy-certifi")
+if (localCertifi.resolve("settings.gradle.kts").isFile) {
+    includeBuild(localCertifi) {
         dependencySubstitution {
-            substitute(module("io.github.kotlinmania:kmpy-anyio")).using(project(":"))
+            substitute(module("io.github.kotlinmania:kmpy-certifi")).using(project(":"))
         }
     }
 }
