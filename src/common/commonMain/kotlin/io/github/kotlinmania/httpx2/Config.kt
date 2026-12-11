@@ -2,9 +2,12 @@
 package io.github.kotlinmania.httpx2
 
 import io.github.kotlinmania.httpcore2.defaultSslContext
-import io.github.kotlinmania.kmpy.lang.PySsl
-import io.github.kotlinmania.kmpy.lang.PySslContext
 import io.github.kotlinmania.kmpy.lang.pyRepr
+import io.github.kotlinmania.opensslsys.SSL_VERIFY_NONE
+import io.github.kotlinmania.rustls.enums.ProtocolVersion
+import io.github.kotlinmania.truststore.PROTOCOL_TLS_CLIENT
+import io.github.kotlinmania.truststore.SSLContext
+import io.github.kotlinmania.truststore.createDefaultContext
 
 class UnsetType
 
@@ -14,14 +17,16 @@ fun createSslContext(
     verify: Any = true,
     cert: Any? = null,
     trustEnv: Boolean = true,
-): PySslContext {
-    val ctx: PySslContext =
+): SSLContext {
+    val ctx: SSLContext =
         when (verify) {
             true -> defaultSslContext(kmTrustEnv = trustEnv)
             false -> {
-                PySslContext(PySsl.PROTOCOL_TLS_CLIENT).also {
+                SSLContext(PROTOCOL_TLS_CLIENT).also {
                     it.checkHostname = false
-                    it.verifyMode = PySsl.CERT_NONE
+                    it.verifyMode = SSL_VERIFY_NONE
+                    it.minimumVersion = ProtocolVersion.Tlsv12
+                    it.maximumVersion = ProtocolVersion.Tlsv13
                 }
             }
             is String -> {
@@ -31,9 +36,9 @@ fun createSslContext(
                             "Build an `ssl.SSLContext` and pass it as `verify=<ctx>`.",
                     )
                 }
-                PySsl.createDefaultContext(cafile = verify)
+                createDefaultContext(cafile = verify)
             }
-            is PySslContext -> verify
+            is SSLContext -> verify
             else -> throw IllegalArgumentException("Unsupported verify parameter: ${verify::class.simpleName}")
         }
     if (cert != null) {
@@ -119,7 +124,7 @@ data class Limits(
  */
 class Proxy(
     url: Any,
-    val sslContext: PySslContext? = null,
+    val sslContext: SSLContext? = null,
     auth: Any? = null,
     headers: Any? = null,
 ) {

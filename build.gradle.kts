@@ -902,6 +902,8 @@ kotlin {
         val projectNsPath = projectNamespace.replace(".", "/")
         commonMain.dependencies {
             api("io.github.kotlinmania:kmpy-lang-bridge:0.1.0-SNAPSHOT")
+            api("io.github.kotlinmania:openssl-sys-kotlin:0.1.2")
+            api("io.github.kotlinmania:rustls-kotlin:0.1.2-engine-foundation-20261104")
             api(libs.kmpy.httpcore2)
             api(libs.kmpy.idna)
             api(libs.kmpy.certifi)
